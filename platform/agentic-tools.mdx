@@ -1,0 +1,86 @@
+---
+title: "Agentic Tools Overview: AI Capabilities for GTCloud"
+sidebarTitle: "Agentic Tools"
+description: "GTCloud curates best-in-class agentic AI tools — multimodal content generation, financial analysis, and more — integrated into enterprise workflows."
+---
+
+Not every AI need maps neatly to a single business department. Sometimes a team needs a powerful reasoning engine, a multimodal content generator, or a financial analysis assistant that cuts across functions. GTCloud addresses this by maintaining a curated catalog of **agentic AI tools** — best-in-class third-party and proprietary AI capabilities that are validated, documented, and made accessible through the platform so enterprise teams can adopt them without independently evaluating the market.
+
+## What Are Agentic Tools?
+
+It helps to understand how agentic tools differ from the platform's department-specific agents:
+
+| | Department Agents | Agentic Tools |
+|---|---|---|
+| **Scope** | Narrowly scoped to one business function (e.g., HR, Finance) | General-purpose or cross-functional AI capabilities |
+| **Configuration** | Pre-configured with department vocabulary, KPIs, and workflows | Accessed with direct prompts or API calls |
+| **Best for** | Repeatable, domain-specific tasks at department scale | Exploratory analysis, content creation, reasoning tasks, and custom integrations |
+| **Examples** | IA's Marketing, IA's Finanzas, IA's Recursos Humanos | Skywork.AI, MiniMax, Genspark, DeepSeek, GTChat Financial Agent |
+
+Agentic tools are **callable building blocks**: they can be used stand-alone by individual users, embedded inside multi-agent workflows, or composed with department agents to extend their capabilities. They are the raw horsepower that department agents are built on top of.
+
+## Available Agentic Tools
+
+<CardGroup cols={2}>
+  <Card title="Skywork.AI" icon="sparkles" href="/tools/skywork">
+    **Intelligent productivity management** powered by secure AI agents and real-time multimodal analysis. Skywork.AI excels at generating professional-grade documents, creating dynamic presentations, and running intelligent data analysis — making it a strong choice for knowledge-worker productivity tasks across all departments.
+
+    - Professional document generation
+    - Dynamic presentation creation
+    - Intelligent data analysis and summarization
+  </Card>
+  <Card title="MiniMax" icon="robot" href="/tools/minimax">
+    **Multimodal content creation** at enterprise scale. MiniMax generates videos from text prompts, creates and edits images and audio, and operates as a multi-agent assistant for complex, multi-step tasks. It is used natively inside the Plaid + MiniMax financial multiagent and is available independently for marketing and content teams.
+
+    - Text-to-video generation
+    - Image and audio creation and editing
+    - Multi-agent orchestration for complex tasks
+  </Card>
+  <Card title="Genspark" icon="chart-mixed" href="/tools/genspark">
+    **Agentic research and reasoning** powered by a multi-model AI backbone. Genspark researches, reasons, and delivers final answers directly — rather than surfacing a list of links. Its integrated AI copilot produces dynamic insights, automates multi-step tasks, and executes real actions autonomously, making it suited for market research, competitive analysis, and strategic planning.
+
+    - Integrated AI copilot for dynamic insights
+    - Multi-step task automation
+    - Autonomous agent that executes real-world actions
+  </Card>
+  <Card title="DeepSeek" icon="brain" href="/tools/deepseek">
+    **High-performance language model** specialized in reasoning, code generation, and domain-specific analysis. DeepSeek is particularly effective for financial prediction and cost optimization tasks that require deep analytical reasoning over structured data, complementing the GTChat Financial Agent for quantitative workloads.
+
+    - Cross-department task automation
+    - Financial analysis and predictive modeling
+    - Cost optimization recommendations
+  </Card>
+  <Card title="GTChat Financial Agent" icon="circle-dollar-sign" href="/tools/gtchat-financial-agent">
+    **GTCloud's proprietary financial analysis agent.** GTChat uses AI to analyze large volumes of business data and surface actionable financial intelligence: which products and services are most profitable, which processes carry the highest cost, and where the greatest value opportunities lie. It is the only tool in the catalog hosted directly on GTCloud infrastructure.
+
+    - Most profitable products and services identification
+    - Highest-cost process analysis
+    - Highest-value process and opportunity mapping
+  </Card>
+</CardGroup>
+
+## Choosing the Right Tool
+
+With several powerful tools available, selecting the right one depends on the nature of the task and the output format required.
+
+**Use Skywork.AI when** your primary output is a structured document, slide deck, or data report and you need a consistent professional format with minimal prompt engineering.
+
+**Use MiniMax when** the deliverable includes video, audio, or images — or when a workflow requires a multi-agent assistant that can coordinate several sub-tasks inside a single session.
+
+**Use Genspark when** the task demands deep research across multiple sources, autonomous execution of multi-step processes, or a copilot that can reason about ambiguous questions and produce a definitive answer rather than a list of options.
+
+**Use DeepSeek when** the work is heavily analytical — financial forecasting, cost modeling, code generation, or scenario planning — and the emphasis is on rigorous reasoning over large, structured datasets.
+
+**Use GTChat Financial Agent when** the question is specifically about your company's own financial data: profitability by product line, cost breakdown by process, or value attribution across business units. GTChat is the tool for internal financial intelligence; DeepSeek is better for external market analysis and general quantitative reasoning.
+
+<Tip>
+Agentic tools and department agents are complementary, not competing. A common pattern is to use Genspark or DeepSeek to generate raw analysis, then pass that output to a department agent (such as IA's Finanzas or IA's Marketing) to contextualize the findings within the department's existing workflows and KPI dashboards.
+</Tip>
+
+<Warning>
+GTChat Financial Agent is hosted at a separate endpoint (`http://54.198.81.168:5000/auth/login`) and requires its own login. Access is granted as part of the GTCloud enterprise subscription — contact GTCloud to provision credentials before attempting to connect.
+</Warning>
+
+<Card title="Tool Integrations & API Reference" icon="plug" href="/tools/integrations">
+  Learn how to connect agentic tools to your existing business systems, configure API keys, and embed tool calls inside multi-agent workflows. The integrations guide covers authentication, rate limits, and recommended data pipeline patterns.
+</Card>

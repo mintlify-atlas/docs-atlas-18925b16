@@ -1,0 +1,121 @@
+---
+title: "Integrating GTCloud Agents into Your Business Stack"
+sidebarTitle: "Integrations"
+description: "Connect GTCloud AI agents and tools to your existing enterprise workflows, business platforms, and third-party services for end-to-end automation."
+---
+
+GTCloud agents and tools are purpose-built to slot into existing enterprise workflows without requiring a full-stack overhaul. Whether you are connecting to identity providers, external AI services, or composing multi-agent pipelines that span departments, the platform provides the hooks and integrations needed to automate operations at scale across marketing, finance, HR, sales, and logistics.
+
+## Firebase Authentication Integration
+
+Every page on the IA Agentes GTCloud platform is protected by **Firebase Authentication SDK v10** (`firebase-auth.js` version `10.14.1`). The `auth.js` module initialises the Firebase app once, wires up the `auth` instance, and exports a focused set of helpers used across all HTML views.
+
+### Firebase Project Configuration
+
+```javascript
+// auth.js — Firebase initialisation
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBjktx8YCSCTvTK8hxFXjFTfSKZLOlizWI",
+  authDomain: "ai-agents-gtcloud.firebaseapp.com",
+  projectId: "ai-agents-gtcloud",
+  storageBucket: "ai-agents-gtcloud.firebasestorage.app",
+  messagingSenderId: "434277005102",
+  appId: "1:434277005102:web:f4ddbd6a00674a17af2cbf"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+```
+
+### Exported Auth Helpers
+
+The `auth.js` module exports four helpers that every platform page imports:
+
+| Export | Signature | Purpose |
+|---|---|---|
+| `protectPage` | `() => void` | Listens for auth state; redirects unauthenticated users to `/login.html` |
+| `redirectIfLoggedIn` | `() => void` | Listens for auth state; redirects already-authenticated users to `/index.html` — used on login and registration pages |
+| `logout` | `() => void` | Calls `signOut(auth)` and redirects to `/login.html` on success |
+| `auth` | `Auth` | The initialised Firebase `Auth` instance for use in consuming modules |
+| `signInWithEmailAndPassword` | Firebase helper | Re-exported for use in login forms |
+| `createUserWithEmailAndPassword` | Firebase helper | Re-exported for use in registration forms |
+| `sendPasswordResetEmail` | Firebase helper | Re-exported for password recovery flows |
+
+### Usage Pattern
+
+```javascript
+// Any protected page (e.g. index.html, herramientas_agenticas.html)
+import { protectPage, logout } from "./auth.js";
+import { onAuthStateChanged, getAuth } from
+  "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+protectPage(); // immediately redirects if not signed in
+
+const auth = getAuth();
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    // render authenticated UI, show user.email
+  }
+});
+```
+
+```javascript
+// Login / registration pages only
+import { redirectIfLoggedIn } from "./auth.js";
+redirectIfLoggedIn(); // skip the login form if already authenticated
+```
+
+---
+
+## Third-Party Tool Integrations
+
+The platform's **Herramientas Agenticas** catalogue surfaces a curated set of external AI tools, each linked directly from the platform UI. These integrations span productivity, content creation, language models, marketing, video generation, sales prospecting, and supply-chain management.
+
+| Tool | Category | Description | URL |
+|---|---|---|---|
+| **Skywork.AI** | Productivity | Document generation, dynamic presentations, and intelligent data analysis | [skywork.ai](https://skywork.ai/) |
+| **MiniMax** | Content Creation | Multimodal AI for text-to-video, image/audio editing, and multi-agent tasks | [agent.minimax.io](https://agent.minimax.io/) |
+| **Genspark** | Agentic Research | Autonomous AI copilot that researches, reasons, and delivers direct answers | [genspark.ai](https://www.genspark.ai/) |
+| **DeepSeek** | Language Models | High-performance LLM for automation, financial analysis, and cost optimisation | [chat.deepseek.com](https://chat.deepseek.com/) |
+| **Jasper** | Marketing Content | AI writing tool for marketing copy, campaigns, and multilingual content | [jasper.ai](https://www.jasper.ai/) |
+| **Synthesia** | Video Generation | Avatar-based video creation from text scripts for campaigns and onboarding | [synthesia.io](https://www.synthesia.io/) |
+| **Apollo.io** | Sales Prospecting | Lead enrichment, contact database, and multi-channel sales sequencing | [apollo.io](https://www.apollo.io/) |
+| **Project44** | Supply Chain | Real-time supply-chain visibility, demand prediction, and ETA tracking | [project44.com](https://www.project44.com/) |
+| **SimpliRoute** | Last-Mile Delivery | Route optimisation, incident management, and last-mile delivery automation | [simpliroute.com](https://simpliroute.com/) |
+
+Each tool card on the platform includes a direct **"Discover More"** link to the respective service so team members can evaluate and access the tool immediately from within their GTCloud session.
+
+---
+
+## Multi-Agent Workflow Integration
+
+The real power of the GTCloud platform emerges when individual tools are **combined into multi-agent pipelines** — where two or more specialised AI agents work in concert to deliver an automated, end-to-end business process. The [Multi-Agent Workflows](/platform/multiagents) section of the platform documents ready-made combinations across key departments:
+
+| Agent Pair | Department | What It Automates |
+|---|---|---|
+| **Jasper + Synthesia** | Marketing | Written content → avatar video → scheduled multichannel distribution |
+| **Plaid + MiniMax** | Finance | Real-time bank connection + predictive cash-flow forecasting and budget alerts |
+| **Eightfold + Leena AI** | HR | Talent matching + 24/7 HR chatbot + automated onboarding/offboarding |
+| **Apollo.io + Lavender** | Sales | Lead enrichment + AI-coached email outreach + multichannel scoring |
+| **Project44 + SimpliRoute** | Logistics | Full supply-chain visibility + optimised last-mile routing + incident resolution |
+
+These pipelines are configured inside the platform and require no custom code. When an upstream agent produces output (e.g. Apollo.io enriches a lead), the downstream agent (e.g. Lavender) automatically receives that context and acts on it, reducing manual handoffs and accelerating cycle times across the organisation.
+
+Explore all available multi-agent combinations on the [Multi-Agent Workflows](/platform/multiagents) page.
+
+---
+
+## Enterprise Deployment
+
+GTCloud supports a range of deployment models to meet enterprise security, data-residency, and compliance requirements. Standard platform access uses the shared cloud environment with Firebase-secured identity management. Organisations with stricter requirements can work with the GTCloud team to define custom configurations.
+
+<Note>
+  For **custom integrations**, bespoke agent configurations, or **on-premise deployment** options, contact the GTCloud team directly at [gtcloud.co/contacto](https://www.gtcloud.co/contacto). The team will scope your requirements, guide you through available deployment models, and provide a tailored onboarding plan.
+</Note>
+
+<Tip>
+  Looking for a concrete example of a GTCloud-hosted agent integration? The **GTChat Financial Agent** — available at [tools/gtchat-financial-agent](/tools/gtchat-financial-agent) — demonstrates how a fully managed GTCloud agent connects to your financial data, performs advanced analysis, and surfaces actionable insights without any external tooling setup on your side.
+</Tip>

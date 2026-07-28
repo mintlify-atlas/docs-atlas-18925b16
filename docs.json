@@ -1,72 +1,90 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "name": "IA Agentes GTCloud",
+  "theme": "luma",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
-  },
-  "favicon": "/favicon.svg",
-  "navigation": {
-    "pages": [
-      {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
-        ]
-      }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
+    "primary": "#135bec",
+    "light": "#f6f6f8",
+    "dark": "#101622"
   },
   "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
     "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+      "type": "github",
+      "href": "https://github.com/yohangr3/landingpageGTCLoud"
     }
-  },
-  "contextual": {
-    "options": [
-      "copy",
-      "view",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
-    ]
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "github": "https://github.com/yohangr3/landingpageGTCLoud"
     }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Overview",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "authentication"
+            ]
+          },
+          {
+            "group": "Platform",
+            "pages": [
+              "platform/overview",
+              "platform/multiagents",
+              "platform/agentic-tools"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "AI Agents by Department",
+        "groups": [
+          {
+            "group": "Core Departments",
+            "pages": [
+              "agents/marketing",
+              "agents/finance",
+              "agents/human-resources"
+            ]
+          },
+          {
+            "group": "Operations",
+            "pages": [
+              "agents/commercial",
+              "agents/production",
+              "agents/logistics"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Agentic Tools",
+        "groups": [
+          {
+            "group": "AI Tools Catalog",
+            "pages": [
+              "tools/overview",
+              "tools/skywork",
+              "tools/minimax",
+              "tools/genspark",
+              "tools/deepseek",
+              "tools/gtchat-financial-agent"
+            ]
+          },
+          {
+            "group": "Integrations & Access",
+            "pages": [
+              "tools/integrations",
+              "tools/gtcloud-contact"
+            ]
+          }
+        ]
+      }
+    ]
   }
 }

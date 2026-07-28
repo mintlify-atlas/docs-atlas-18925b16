@@ -1,0 +1,109 @@
+{
+  "projectType": "saas",
+  "projectName": "IA Agentes GTCloud",
+  "projectDescription": "GTCloud is an enterprise AI platform that provides specialized AI agents and agentic tools to automate business processes across departments including marketing, finance, HR, commercial, production, and logistics.",
+  "theme": "luma",
+  "primaryColor": "#135bec",
+  "lightColor": "#f6f6f8",
+  "darkColor": "#101622",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Overview",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "authentication"
+            ]
+          },
+          {
+            "group": "Platform",
+            "pages": [
+              "platform/overview",
+              "platform/multiagents",
+              "platform/agentic-tools"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "AI Agents by Department",
+        "groups": [
+          {
+            "group": "Core Departments",
+            "pages": [
+              "agents/marketing",
+              "agents/finance",
+              "agents/human-resources"
+            ]
+          },
+          {
+            "group": "Operations",
+            "pages": [
+              "agents/commercial",
+              "agents/production",
+              "agents/logistics"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Agentic Tools",
+        "groups": [
+          {
+            "group": "AI Tools Catalog",
+            "pages": [
+              "tools/overview",
+              "tools/skywork",
+              "tools/minimax",
+              "tools/genspark",
+              "tools/deepseek",
+              "tools/gtchat-financial-agent"
+            ]
+          },
+          {
+            "group": "Integrations & Access",
+            "pages": [
+              "tools/integrations",
+              "tools/gtcloud-contact"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Specialized AI agents for each business department (Marketing, Finance, HR, Commercial, Production, Logistics)",
+    "Multi-agent orchestration combining multiple AI tools for complex workflows",
+    "Agentic tools catalog featuring Skywork.AI, MiniMax, Genspark, DeepSeek, and Qwen",
+    "GTChat Financial Agent for advanced financial data analysis",
+    "Firebase-based authentication with user registration, login, and password recovery",
+    "Responsive dark-themed UI built with TailwindCSS and Space Grotesk typography",
+    "Enterprise-grade automation reducing manual workload across all departments",
+    "Cloud-hosted on GTCloud.co with contact and support options"
+  ],
+  "publicApiSurface": [
+    "protectPage() — Firebase auth guard that redirects unauthenticated users to login",
+    "redirectIfLoggedIn() — Redirects already-authenticated users away from login/register pages",
+    "logout() — Signs out the current user and redirects to login",
+    "auth — Exported Firebase Auth instance for use across pages",
+    "signInWithEmailAndPassword — Firebase email/password sign-in",
+    "createUserWithEmailAndPassword — Firebase user registration",
+    "sendPasswordResetEmail — Firebase password recovery email",
+    "index.html — Main landing page (hero, CTA, department navigation)",
+    "herramientas_agenticas.html — Agentic tools catalog",
+    "multiagentes.html — Multi-agent orchestration solutions",
+    "marketing.html — Marketing AI agents (Jasper, Synthesia, Delve AI, Pollo AI)",
+    "finanzas.html — Finance AI agents",
+    "recursos_humanos.html — HR AI agents",
+    "comercial.html — Commercial AI agents",
+    "produccion.html — Production AI agents",
+    "logistica.html — Logistics AI agents",
+    "login.html — User login page",
+    "registro.html — User registration page",
+    "recuperar_contraseña.html — Password recovery page"
+  ]
+}

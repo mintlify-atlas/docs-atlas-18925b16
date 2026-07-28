@@ -1,47 +1,77 @@
 ---
-title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+title: "Get Started with IA Agentes GTCloud"
+sidebarTitle: "Quickstart"
+description: "Create your GTCloud account, log in with Firebase Authentication, and access your first department AI agent — all in under five minutes."
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
+This guide walks you through everything you need to go from zero to running your first AI agent on the GTCloud platform. You will create an account, authenticate with your credentials, navigate the department menu, and discover the agentic tools catalog — no prior setup required.
 
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
-
-## Prerequisites
-
-Before you begin, you must have:
-
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
-
-## Get started
+## Step-by-Step Setup
 
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
-
-    ```bash
-    npm install your-package
-    ```
+  <Step title="Visit the GTCloud Platform">
+    Open your browser and go to [https://www.gtcloud.co](https://www.gtcloud.co). You will land on the IA Agentes GTCloud home page. If you already have an account, click **Iniciar Sesión** in the top-right corner and skip to Step 3.
   </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
 
-    ```bash
-    your-cli init
-    ```
+  <Step title="Create Your Account">
+    Navigate to [https://www.gtcloud.co/registro.html](https://www.gtcloud.co/registro.html) or click **Registrate** in the header. Fill in the registration form:
+
+    - **Nombre** — your full name
+    - **Email** — a valid business email address
+    - **Contraseña** — a password of at least 6 characters
+    - **Confirmar Contraseña** — repeat the same password
+
+    Click **Crear Cuenta**. On success you will see a confirmation message and be automatically redirected to the main platform (`/index.html`) after 2 seconds. Firebase creates your account using `createUserWithEmailAndPassword` from the SDK.
   </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
 
-    ```bash
-    your-cli start
-    ```
+  <Step title="Log In to Your Account">
+    If you were not redirected automatically, go to [https://www.gtcloud.co/login.html](https://www.gtcloud.co/login.html). Enter your registered **email** and **password**, then click **Ingresar**. Upon successful authentication you will be redirected to `/index.html`.
+
+    If the credentials are wrong, the form surfaces a clear error message (e.g., *"Email o contraseña incorrectos"*). You will not be locked out unless you make too many rapid attempts.
+  </Step>
+
+  <Step title="Access Your Department's AI Agent">
+    Once logged in, use the **top navigation bar** to open your department's agent. The navbar exposes the following destinations:
+
+    | Nav Item | URL | Description |
+    |---|---|---|
+    | IA's Marketing | `/marketing.html` | Marketing campaigns, content, and analytics agent |
+    | IA's Finanzas | `/finanzas.html` | Financial reporting and forecasting agent |
+    | IA's Recursos Humanos | `/recursos_humanos.html` | HR screening, onboarding, and HR ops agent |
+    | IA's Comercial *(dropdown)* | `/comercial.html` | Sales and commercial operations agent |
+    | IA's Producción *(dropdown)* | `/produccion.html` | Production planning and monitoring agent |
+    | IA's Logística *(dropdown)* | `/logistica.html` | Supply chain and logistics agent |
+
+    Click the card for your department to open the agent interface.
+  </Step>
+
+  <Step title="Explore the Agentic Tools Catalog">
+    From the **Más departamentos** dropdown in the navbar, click **Herramientas Agenticas** to open the full tools catalog at `/herramientas_agenticas.html`. This catalog lists every standalone AI tool available on the platform — individual utilities you can use on demand or combine with the multi-agent layer.
+
+    You can also reach the **Multiagentes** dashboard from the same dropdown at `/multiagentes.html` to see how multiple agents work together on complex, cross-departmental tasks.
   </Step>
 </Steps>
 
-<Tip>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
+## Platform Navbar at a Glance
 
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
+The sticky navigation bar is present on every authenticated page and gives you one-click access to every section of GTCloud:
+
+```text
+IA Agentes GTCloud  |  IA's Marketing  |  IA's Finanzas  |  IA's Recursos Humanos  |  Más departamentos ▾  |  [Hola, user] [Cerrar Sesión]
+                                                                                              ├── IA's Comercial
+                                                                                              ├── IA's Producción
+                                                                                              ├── IA's Logística
+                                                                                              ├── ── ── ── ── ──
+                                                                                              ├── Herramientas Agenticas
+                                                                                              └── Multiagentes
+```
+
+The auth area in the top-right displays your username prefix (the part before the `@` in your email) alongside a **Cerrar Sesión** button when you are logged in. If you are logged out it shows **Registrate** and **Iniciar Sesión** links instead.
+
+<Note>
+  Forgot your password? Go to [https://www.gtcloud.co/recuperar_contraseña.html](https://www.gtcloud.co/recuperar_contraseña.html) and enter your registered email address. The platform calls Firebase's `sendPasswordResetEmail` and delivers a reset link to your inbox — remember to check your spam folder if it doesn't arrive within a few minutes.
+</Note>
+
+<Tip>
+  For enterprise onboarding — including team provisioning, custom agent configuration, and volume licensing — contact the GTCloud team directly at [https://www.gtcloud.co/contacto](https://www.gtcloud.co/contacto). The team can walk you through bulk account setup and department-level customization.
 </Tip>
