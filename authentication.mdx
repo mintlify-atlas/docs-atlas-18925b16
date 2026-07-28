@@ -1,5 +1,5 @@
 ---
-title: "Authenticate with Firebase on GTCloud"
+title: "Firebase Authentication Setup for IA Agentes GTCloud"
 sidebarTitle: "Authentication"
 description: "GTCloud uses Firebase Authentication SDK v10 (modular). Learn how auth.js exports protectPage, redirectIfLoggedIn, and logout to guard every platform page."
 ---
@@ -98,14 +98,13 @@ The inverse is handled by `redirectIfLoggedIn()` on the login and registration p
 Every department agent page and the agentic tools catalog follow this exact pattern:
 
 ```javascript
-import { protectPage, logout } from "./auth.js";
-import { onAuthStateChanged, getAuth } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { protectPage, logout, auth } from "./auth.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
 // Lock this page immediately — unauthenticated users are redirected to /login.html
 protectPage();
 
 // Optional: show user info and wire up the logout button
-const auth = getAuth();
 onAuthStateChanged(auth, (user) => {
   if (user) {
     // Render personalized UI, e.g. "Hola, username"
